@@ -4,9 +4,9 @@ purl = "pkg:github/libexpat/libexpat"
 [[source]]
 key = "default"
 url = "https://github.com/libexpat/libexpat/releases/download/{tag}/expat-{version}.tar.xz"
-hash = "sha256-eTxmXRr0EzW3B39yKr0w8C0YIwQ+CiyxtE+Z55zL4DM="
+hash = "sha256-Fhh4DTrA9KjkvoPQty64N+e+98hIMCH4t23gbP1Vxek="
 
 [pin]
-version = "2.8.4"
-tag = "R_2_8_4"
-date = "2026-08-31"
+version = "2.11.0"
+date = "2026-11-23"
+tag = "R_2_11_0"
