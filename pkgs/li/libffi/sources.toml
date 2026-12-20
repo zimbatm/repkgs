@@ -4,8 +4,9 @@ purl = "pkg:github/libffi/libffi"
 [[source]]
 key = "default"
 url = "https://github.com/libffi/libffi/releases/download/{tag}/libffi-{version}.tar.gz"
-hash = "sha256-2LRjE2bftNUNc2wDbB+bezAzF5AkfpbMS6VOAQ/I/bE="
+hash = "sha256-4ReEUlHLj98ee51tpLZCZwYdcrWywaspDNGcigmXIrg="
 
 [pin]
-version = "3.8.0"
-tag = "v3.8.0"
+version = "3.8.3"
+date = "2026-12-04"
+tag = "v3.8.3"
