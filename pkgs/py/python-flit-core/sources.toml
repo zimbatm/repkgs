@@ -4,8 +4,8 @@ purl = "pkg:pypi/flit-core"
 [[source]]
 key = "default"
 url = "https://files.pythonhosted.org/packages/source/f/flit_core/flit_core-{version}.tar.gz"
-hash = "sha256-KfMVkTWDksIUkmKExGkfzm4UCxdGpQr7jmobNMJQF8A="
+hash = "sha256-Kj/xjsuUadK9f+4llLg78xArPHjr25WeiQYM1Yqkg+8="
 
 [pin]
-version = "4.1.0"
-date = "2026-09-16"
+version = "4.2.0"
+date = "2026-10-27"
