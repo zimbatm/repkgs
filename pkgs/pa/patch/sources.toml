@@ -4,7 +4,8 @@ purl = "pkg:gnu/patch"
 [[source]]
 key = "default"
 url = "https://ftp.gnu.org/gnu/patch/patch-{version}.tar.xz"
-hash = "sha256-YfY8pjZJnu1PyHPeeo4SOC4b9A62W2SavOJgQbCuiGI="
+hash = "sha256-XGLJy84qsQmT57OKAAPpZ8Q71i1d3c/FekfU9JMyQnI="
 
 [pin]
-version = "2.8"
+version = "2.8.1"
+date = "2026-10-23"
