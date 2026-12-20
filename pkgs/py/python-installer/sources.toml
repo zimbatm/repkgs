@@ -4,7 +4,8 @@ purl = "pkg:pypi/installer"
 [[source]]
 key = "default"
 url = "https://files.pythonhosted.org/packages/source/i/installer/installer-{version}.tar.gz"
-hash = "sha256-C232EAS8H8NlTg6bzbd+IvCneNp+5d9XQQj6KGwdsDE="
+hash = "sha256-xJlhfIiqncOt10lsFQIT5SenTYBdIMQxFkQTnF9wTgs="
 
 [pin]
-version = "1.0.1"
+version = "1.1.0"
+date = "2026-10-12"
