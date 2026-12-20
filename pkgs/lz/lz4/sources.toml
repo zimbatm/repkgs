@@ -5,8 +5,9 @@ allow = "<100"
 [[source]]
 key = "default"
 url = "https://github.com/lz4/lz4/archive/refs/tags/{tag}.tar.gz"
-hash = "sha256-/dG1n59SKBaEBg72pAWltAtVmJ2cXxlFFhP+klrkTos="
+hash = "sha256-ZuizCK3zcF4BEn5g9s0XhHOUvzgEFA4h66BM+bfUDSA="
 
 [pin]
-version = "1.10.0"
-tag = "v1.10.0"
+version = "1.11.1"
+date = "2026-11-10"
+tag = "v1.11.1"
