@@ -4,7 +4,8 @@ purl = "pkg:pypi/setuptools"
 [[source]]
 key = "default"
 url = "https://files.pythonhosted.org/packages/source/s/setuptools/setuptools-{version}.tar.gz"
-hash = "sha256-MFH4r3mt2cADhV/C0yAfbxn+HdiqB5JEFjt/zVZ8UrM="
+hash = "sha256-0RUfO0C4Id/kkgLSG0OfQAYh97XAYhcsYMpw0aT/RNs="
 
 [pin]
-version = "84.0.0"
+version = "84.2.1"
+date = "2026-10-20"
