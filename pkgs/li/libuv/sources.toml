@@ -4,9 +4,9 @@ purl = "pkg:github/libuv/libuv"
 [[source]]
 key = "default"
 url = "https://dist.libuv.org/dist/v{version}/libuv-v{version}.tar.gz"
-hash = "sha256-Y9Nph2LkT1qnOYTW3WCumWWwORnI4P7HxzBjUlGaL7M="
+hash = "sha256-AC1LS6PfieP8IjGhoIwm0WcLNIsUgULyP7V4HuvSqbg="
 
 [pin]
-version = "1.52.1"
-date = "2026-03-06"
-tag = "v1.52.1"
+version = "1.53.0"
+date = "2026-09-24"
+tag = "v1.53.0"
