@@ -4,6 +4,7 @@
   buildPkgs,
   platform,
   on,
+  when,
 }:
 package {
   name = "nix";
@@ -14,9 +15,9 @@ package {
     json-schema-checks = false;
     doc-gen = false;
     "nix:mimalloc" = "enabled";
-  }
-  // on (platform.cpu == "x86_64") { "libutil:cpuid" = "enabled"; }
-  // on (platform.os == "linux") { "libstore:seccomp-sandboxing" = "enabled"; };
+    "libutil:cpuid" = when (platform.cpu == "x86_64") "enabled";
+    "libstore:seccomp-sandboxing" = when (platform.os == "linux") "enabled";
+  };
   dependencies = [
     pkgs.bzip2
     pkgs.curl

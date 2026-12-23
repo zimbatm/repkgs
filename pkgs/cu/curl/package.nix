@@ -3,8 +3,11 @@
   pkgs,
   buildPkgs,
   platform,
-  on,
+  when,
 }:
+let
+  windows = platform.os == "windows";
+in
 package {
   name = "curl";
   uses = [ "cmake" ];
@@ -16,15 +19,11 @@ package {
     BUILD_LIBCURL_DOCS = false;
     BUILD_MISC_DOCS = false;
     ENABLE_CURL_MANUAL = false;
-    CURL_CA_BUNDLE = "/etc/ssl/certs/ca-certificates.crt";
-    CURL_CA_PATH = "/etc/ssl/certs";
+    # on windows the system certificate store; a bundle path, even absent, fails every handshake
+    CURL_CA_NATIVE = when windows true;
+    CURL_CA_BUNDLE = if windows then "none" else "/etc/ssl/certs/ca-certificates.crt";
+    CURL_CA_PATH = if windows then "none" else "/etc/ssl/certs";
     CURL_CA_SEARCH_SAFE = true;
-  }
-  // on (platform.os == "windows") {
-    # the Windows certificate store; a bundle path, even absent, fails every handshake
-    CURL_CA_NATIVE = true;
-    CURL_CA_BUNDLE = "none";
-    CURL_CA_PATH = "none";
   };
   tests.run = false; # needs perl + python impacket + minutes
   phases.after."cmake.install" = [

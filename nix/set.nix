@@ -58,7 +58,7 @@ let
 
   # build systems that spawn `sh` by name get the seed's dash
   lib = import ./lib.nix;
-  inherit (lib) on;
+  inherit (lib) on when;
   buildSystems = import ./build-systems.nix {
     inherit buildPkgs fetch lib;
     platform = plat;
@@ -134,7 +134,7 @@ let
       ;
     platform = plat;
     pkgs = self;
-    inherit lib on;
+    inherit lib on when;
     # cpython's package.nix adds .env/.project with this (nix/python.nix)
     pythonProject =
       package: python:

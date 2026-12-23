@@ -2,7 +2,7 @@
   package,
   pkgs,
   platform,
-  on,
+  when,
 }:
 package {
   name = "zeromq";
@@ -16,9 +16,9 @@ package {
     CMAKE_POLICY_VERSION_MINIMUM = "3.5"; # cmake_minimum_required 2.8
     WITH_LIBSODIUM = true;
     ENABLE_CURVE = true;
-  }
-  # IPC (AF_UNIX) on windows needs the bundled wepoll, select cannot do it
-  // on (platform.os == "windows") { POLLER = "epoll"; };
+    # IPC (AF_UNIX) on windows needs the bundled wepoll, select cannot do it
+    POLLER = when (platform.os == "windows") "epoll";
+  };
   dependencies = [ pkgs.libsodium ];
   cmake.skipTests = [ "test_mock_pub_sub" ]; # a hand-rolled TCP peer polls with msleep(1) against the 10 s TIMEOUT
   tests.parallel = false; # every test gets a 10 s TIMEOUT; in parallel on a loaded machine they exceed it
