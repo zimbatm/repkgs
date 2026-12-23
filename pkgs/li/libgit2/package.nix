@@ -11,6 +11,9 @@ package {
     BUILD_CLI = false;
     REGEX_BACKEND = "pcre2";
     USE_SSH = "libssh2";
+    # read on macOS only: FindIntlIconv.cmake splits a path into -L and -l, our find_library
+    # answers -liconv. The linker looks /usr/lib up in the SDK
+    iconv_lib = "/usr/lib/libiconv.dylib";
   };
   dependencies = [
     pkgs.openssl
