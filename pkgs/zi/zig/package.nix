@@ -6,7 +6,7 @@
   pkgs,
   buildPkgs,
   platform,
-  on,
+  when,
 }:
 let
   glibc = builtins.fromTOML (builtins.readFile ../../gl/glibc/sources.toml);
@@ -25,20 +25,18 @@ package {
     # Release would -Dstrip. stage3 is linked by zig's lld, not cc: ask for the build-id
     CMAKE_BUILD_TYPE = "RelWithDebInfo";
     ZIG_EXTRA_BUILD_ARGS = "--build-id=sha1";
-  }
-  # cross: zig2 would be a target binary, the build machine's zig builds stage3 instead. A target
-  # triple turns llvm-config off (static LLVM by find_library): back on with the host's, by
-  # search path since Findllvm.cmake unsets a given LLVM_CONFIG_EXE. That one comes out of
-  # LLVM's NATIVE sub-configure, which probes no zlib/zstd, so --system-libs lacks them: zig's
-  # own find_library adds them back
-  // on platform.cross {
-    ZIG_EXECUTABLE = "${buildPkgs.zig}/bin/zig";
+    # cross: zig2 would be a target binary, the build machine's zig builds stage3 instead. A target
+    # triple turns llvm-config off (static LLVM by find_library): back on with the host's, by
+    # search path since Findllvm.cmake unsets a given LLVM_CONFIG_EXE. That one comes out of
+    # LLVM's NATIVE sub-configure, which probes no zlib/zstd, so --system-libs lacks them: zig's
+    # own find_library adds them back
+    ZIG_EXECUTABLE = when platform.cross "${buildPkgs.zig}/bin/zig";
     # our glibc's version: zig's default (2.28) stubs lack symbols our headers use (__isoc23_*)
-    ZIG_TARGET_TRIPLE = "${platform.cpu}-linux-gnu.${glibc.pin.version}";
-    ZIG_USE_LLVM_CONFIG = true;
-    CMAKE_PROGRAM_PATH = "${pkgs.llvm21}/host";
-    ZIG_STATIC_ZLIB = true;
-    ZIG_STATIC_ZSTD = true;
+    ZIG_TARGET_TRIPLE = when platform.cross "${platform.cpu}-linux-gnu.${glibc.pin.version}";
+    ZIG_USE_LLVM_CONFIG = when platform.cross true;
+    CMAKE_PROGRAM_PATH = when platform.cross "${pkgs.llvm21}/host";
+    ZIG_STATIC_ZLIB = when platform.cross true;
+    ZIG_STATIC_ZSTD = when platform.cross true;
   };
   patches = [ ./upstream-cmake-zig-executable.patch ];
   dependencies = [

@@ -90,6 +90,9 @@ are things like `cmake.defs` above, `cargo.features` or `go.tags`, and every bui
 `repkgs options cmake` lists them. Their names and types are checked at evaluation time, so a typo is an error instead of an
 attribute nobody reads.
 
+A definition for some platforms only is `cmake.defs.POLLER = when (platform.os == "windows") "epoll"`:
+elsewhere it is null, and null is not passed (`meson.defs` too). Lists have `++ on cond [ … ]`.
+
 A package with build-time tools and its tests turned off, curl:
 
 ```nix

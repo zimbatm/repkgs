@@ -532,6 +532,13 @@ let
   debug = args.debug or (prebuilt == false);
   # [pin] sys of sources.toml. null: no sources.toml, dependencies are all by hand
   sys = args.sys or (if sources == null then null else sources.sys);
+  # `when cond v` (nix/lib.nix) in `cmake.defs` / `meson.defs`: null is a definition not given
+  givenDefs =
+    o:
+    if o ? defs then
+      o // { defs = removeAttrs o.defs (filter (n: o.defs.${n} == null) (attrNames o.defs)); }
+    else
+      o;
   spec =
     removeAttrs args [
       "source"
@@ -544,7 +551,7 @@ let
     // listToAttrs (
       map (u: {
         name = u;
-        value = buildSystems.${u}.defaults src // (args.${u} or { });
+        value = givenDefs (buildSystems.${u}.defaults src // (args.${u} or { }));
       }) uses
     )
     // {

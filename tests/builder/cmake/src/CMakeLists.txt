@@ -1,6 +1,10 @@
 cmake_minimum_required(VERSION 3.20)
 project(hello VERSION 1.2 LANGUAGES C)
 include(GNUInstallDirs)
+# `when` in package.nix: a definition whose condition does not hold is not passed at all
+if(NOT GREET_GIVEN STREQUAL "yes" OR DEFINED GREET_ABSENT)
+  message(FATAL_ERROR "GREET_GIVEN=${GREET_GIVEN} GREET_ABSENT=${GREET_ABSENT}")
+endif()
 add_library(greet SHARED greet.c)
 set_target_properties(greet PROPERTIES VERSION 1.2 SOVERSION 1 PUBLIC_HEADER greet.h)
 # a libc library through find_library: exported by name, never as a sysroot/SDK path

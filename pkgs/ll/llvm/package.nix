@@ -6,6 +6,7 @@
   buildPkgs,
   platform,
   on,
+  when,
   lib,
 }:
 let
@@ -23,15 +24,17 @@ package {
     import ./defs.nix
     # the nested NATIVE configure (tblgen, host/llvm-config): build cc, static so no build-machine
     # store path lands in $out, and dylib + triple so its llvm-config answers like the target's
-    // on platform.cross {
-      CROSS_TOOLCHAIN_FLAGS_NATIVE = join ";" [
-        "-DCMAKE_C_COMPILER=cc-build"
-        "-DCMAKE_CXX_COMPILER=c++-build"
-        "-DCMAKE_EXE_LINKER_FLAGS=-static"
-        "-DLLVM_BUILD_LLVM_DYLIB=ON"
-        "-DLLVM_LINK_LLVM_DYLIB=ON"
-        "-DLLVM_HOST_TRIPLE=${platform.clangTarget}"
-      ];
+    // {
+      CROSS_TOOLCHAIN_FLAGS_NATIVE = when platform.cross (
+        join ";" [
+          "-DCMAKE_C_COMPILER=cc-build"
+          "-DCMAKE_CXX_COMPILER=c++-build"
+          "-DCMAKE_EXE_LINKER_FLAGS=-static"
+          "-DLLVM_BUILD_LLVM_DYLIB=ON"
+          "-DLLVM_LINK_LLVM_DYLIB=ON"
+          "-DLLVM_HOST_TRIPLE=${platform.clangTarget}"
+        ]
+      );
     };
   # configure-time tools (cmake, meson, x.py) run llvm-config on the build machine. The NATIVE
   # sub-build makes one from this configure's cache that reports paths relative to itself. In
