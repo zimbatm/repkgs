@@ -10,5 +10,5 @@ export def resolve [pkg: record]: nothing -> table {
   let r = (http cached $url --max-age 1day)
   if $r.status != 200 { error make {msg: $"GET ($url) → ($r.status)"} }
   let major = ($r.body | parse -r 'expected LLVM (\d+)\.x' | get 0.capture0)
-  datasource versions (purl parse $pkg.upstream.purl) | where { ($in.version | split row "." | first) == $major }
+  datasource versions (purl parse $pkg.upstream.purl | upsert qualifiers.releases 100) | where { ($in.version | split row "." | first) == $major }
 }

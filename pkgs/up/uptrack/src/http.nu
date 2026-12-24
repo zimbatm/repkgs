@@ -29,7 +29,8 @@ export def "http cached" [url: string, --max-age: duration = 10min]: nothing -> 
     # hackage serves html unless asked for json. github.com (not the API) answers 406 to json-only
     [Accept "application/json, */*;q=0.5"]
   ] | compact | flatten
-  let r0 = http get --full --allow-errors --headers $hdrs $url
+  # nu's own message for a timeout or a refused connection is "I/O error", without the url
+  let r0 = try { http get --full --allow-errors --headers $hdrs $url } catch {|e| error make {msg: $"GET ($url): ($e.msg)"} }
   # an org with SAML enforcement rejects a token not authorized for it, public data is still anonymous
   let r = if $r0.status == 403 and ($r0.body | to json) =~ "SAML" {
     http get --full --allow-errors --headers ($hdrs | window 2 --stride 2 | where $it.0 != Authorization | flatten) $url
