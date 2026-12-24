@@ -21,6 +21,8 @@ export def versions [p: record<type: string, namespace: string, name: string, qu
   } | default false prerelease | default null date
     | update prerelease {|r| $r.prerelease or (version is-prerelease $r.version) }
     | where version =~ '^\d'
+    # a tag that moves (elixir's v1.21-latest) is no version
+    | where version !~ '(?i)(?:latest|nightly|snapshot)$'
 }
 
 def fetch [url: string, what: string, --max-age: duration = 10min]: nothing -> oneof<string, list<any>, record> {
@@ -29,10 +31,12 @@ def fetch [url: string, what: string, --max-age: duration = 10min]: nothing -> o
   $r.body
 }
 
-# releases if the project publishes any, else tags
+# releases if the project publishes any, else tags. ?releases=N asks for more than the newest 20:
+# an older series that still gets releases (llvm 21 behind 22 and 23) is not among those. Not the
+# default: a long history has tags that are no versions, and some repositories time out at 100
 def github [p: record<type: string, namespace: string, name: string, qualifiers: record>]: nothing -> table<version: string> {
   let repo = $"https://api.github.com/repos/($p.namespace)/($p.name)"
-  let rels = fetch $"($repo)/releases?per_page=20" $repo | where not draft | each {|r|
+  let rels = fetch $"($repo)/releases?per_page=($p.qualifiers.releases? | default 20)" $repo | where not draft | each {|r|
     {version: (version from-tag $r.tag_name), date: $r.published_at, prerelease: $r.prerelease, tag: $r.tag_name}
   }
   if ($rels | is-not-empty) { return $rels }

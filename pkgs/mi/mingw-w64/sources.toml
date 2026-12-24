@@ -1,5 +1,5 @@
 [upstream]
-purl = "pkg:generic/mingw-w64?url=https://www.mingw-w64.org/changelog/"
+purl = 'pkg:generic/mingw-w64?url=https://www.mingw-w64.org/changelog/&regex=v(\d+\.\d+\.\d+)'
 
 [[source]]
 key = "default"
