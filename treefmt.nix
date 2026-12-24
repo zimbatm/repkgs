@@ -36,11 +36,19 @@ let
         extensions = [ "nu" ];
         expandoChar = "_";
       };
+      # the scripts of nuFiles that have no extension. ast-grep matches these on the file name only
+      languageGlobs.nu = [
+        "**/uptrack"
+        "**/repkgs"
+        "**/target-test"
+      ];
     }
   );
   nuFiles = [
     "*.nu"
     "pkgs/up/uptrack/src/uptrack"
+    "tools/repkgs/repkgs"
+    "tools/target-test"
   ];
 in
 pkgs.treefmt.withConfig {

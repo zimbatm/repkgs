@@ -14,7 +14,7 @@ rule:
     stopBy: {any: [{kind: pipe_element}, {kind: ERROR}]}
   any:
     - not:
-        regex: '^(\^|(collect|complete|decode|from json|into int|parse|save|split row|str contains|str trim)\b)'
+        regex: '^(\^|(collect|complete|decode|from json|from nuon|into int|parse|save|split row|str contains|str trim)\b)'
     - regex: '^\^'
       inside:
         any: [{kind: stmt_let}, {kind: expr_parenthesized}, {kind: assignment}]
