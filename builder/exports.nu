@@ -71,7 +71,7 @@ def required-deps [out: string, deps: list<record>, exports: record]: nothing ->
   let roots = ($deps.root | where { $in != $out })
   if ($roots | is-empty) or ($pc ++ $cm | is-empty) { return [] }
   # <dep>/{lib,share}/pkgconfig/<name>.pc and <dep>/{lib,share}/cmake/<Name>, one find over all deps
-  let provided = (^find ...$roots -mindepth 3 -maxdepth 3 "(" -path "*/pkgconfig/*.pc" -o -path "*/cmake/*" ")" | lines
+  let provided = (^find ...$roots -mindepth 3 -maxdepth 3 "(" -path "*/pkgconfig/*.pc" -o -path "*/cmake/*" ")" | collect | lines
     | each {|p| {name: ($p | path basename | str lowercase), root: ($p | path dirname -n 3)} })
   $provided | where name in ($pc ++ $cm) | get root | uniq | sort
 }

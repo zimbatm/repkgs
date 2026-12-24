@@ -9,11 +9,11 @@ use glob.nu *
 const LIBC = [libc.so.6 libm.so.6 libdl.so.2 libpthread.so.0 librt.so.1 libresolv.so.2 libutil.so.1]
 
 def elves [dir: path]: nothing -> list<string> {
-  ^find $dir -type f | lines | where {|f| (open --raw $f | into binary | bytes at 0..<4) == 0x[7f 45 4c 46] }
+  ^find $dir -type f | collect | lines | where {|f| (open --raw $f | into binary | bytes at 0..<4) == 0x[7f 45 4c 46] }
 }
 
 def dyn [f: path]: nothing -> record<needed: list<string>, runpath: list<string>, interp: string> {
-  let d = (^llvm-readelf -dW $f | lines)
+  let d = (^llvm-readelf -dW $f | collect | lines)
   let pick = {|tag| $d | where { $in =~ $"\(($tag)\)" } | each { $in | parse -r '\[(?<v>.*)\]' | get v.0 } }
   let interp = (^llvm-readelf -p .interp $f | complete | get stdout | lines
     | parse -r '^\s*\[\s*\w+\]\s*(?<p>.+)$' | get -o p.0 | default "")

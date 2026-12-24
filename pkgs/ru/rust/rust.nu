@@ -27,7 +27,7 @@ export def --env configure []: nothing -> nothing {
   vendor-checksums
   let triple = $c.platform.rustTriple
   let rb = (tool rustc | path dirname | path dirname) # rust-bootstrap, a build tool
-  let host = (^rustc -vV | lines | parse "host: {t}" | get t.0)
+  let host = (^rustc -vV | collect | lines | parse "host: {t}" | get t.0)
   {
     change-id: "ignore"
     profile: "dist"
@@ -100,7 +100,7 @@ def host-target [c: record, host: string, --llvm]: nothing -> record {
 export def stdConfigure []: nothing -> nothing {
   let c = (ctx)
   vendor-checksums
-  let host = (^rustc -vV | lines | parse "host: {t}" | get t.0)
+  let host = (^rustc -vV | collect | lines | parse "host: {t}" | get t.0)
   let triple = $c.platform.rustTriple
   let rust = (tool rustc | path dirname -n 2)
   {
@@ -136,7 +136,7 @@ export def stdInstall []: nothing -> nothing {
   # x.py install has no stage 0 path. bootstrap only recognises cargo's old target/deps layout,
   # so with the current one the stage0 sysroot gets self-contained/ and nothing else: take that,
   # and the hashed rlibs (metadata split into .rmeta) from where cargo now puts them
-  let host = (^rustc -vV | lines | parse "host: {t}" | get t.0)
+  let host = (^rustc -vV | collect | lines | parse "host: {t}" | get t.0)
   let triple = $c.platform.rustTriple
   let lib = $"lib/rustlib/($triple)/lib"
   mkdir $"($c.out)/($lib | path dirname)"

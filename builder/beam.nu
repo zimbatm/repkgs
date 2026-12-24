@@ -4,7 +4,7 @@ use core.nu *
 # a Hex tarball's contents.tar.gz into `dest`
 export def unpack [tar: path, dest: path]: nothing -> nothing {
   mkdir $dest
-  ^bsdtar -xOf $tar contents.tar.gz | ^bsdtar -xzf - -C $dest
+  ^bsdtar -xOf $tar contents.tar.gz | collect | ^bsdtar -xzf - -C $dest
 }
 
 # escript derives the module to call from the file name, so an escript cannot be renamed to

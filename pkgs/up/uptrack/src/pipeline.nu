@@ -157,7 +157,10 @@ def with-hashes [t: record<source: list<any>>, pin: record, known: record = {}]:
 # sources.toml as treefmt (taplo) formats it, so an update commits clean
 def save-toml [file: path]: record -> nothing {
   $in | save -f $file
-  if (which taplo | is-not-empty) { ^taplo format $file o+e>| ignore }
+  if (which taplo | is-not-empty) {
+    let r = (^taplo format $file | complete)
+    if $r.exit_code != 0 { error make {msg: $"taplo format ($file): ($r.stderr | str trim)"} }
+  }
 }
 
 # [pin] sys = `sys` for ecosystems whose lock lives outside the source (locks.nu add)

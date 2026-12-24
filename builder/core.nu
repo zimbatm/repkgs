@@ -139,7 +139,7 @@ export def fix-shebangs [dir: path, njobs: int = 4, --undo]: nothing -> nothing 
     return
   }
   mkdir $ledger
-  let hits = (^find ...$hits -printf '%T@\t%p\n' | lines | split column "\t" mtime f)
+  let hits = (^find ...$hits -printf '%T@\t%p\n' | collect | lines | split column "\t" mtime f)
   ^chmod u+w ...$hits.f
   let rewrite = {|line: string, first: bool|
     let m = ($line | parse -r '^#! ?(?:/usr/bin/env (?<e>\S+)|(?:/usr(?:/local)?)?/bin/(?!sh\b|env\b)(?<a>[a-z][a-z0-9.]*))(?<args>.*)$')

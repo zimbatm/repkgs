@@ -10,7 +10,7 @@ def main [...files: path] {
     # modules say `use core.nu *` by bare name, the derivation passes the same --include-path
     let tree = ($p.1 | parse -r '^use (\S+)/core\.nu' | get 0.capture0)
     let errors = ($p.1 | ^$nu.current-exe --no-config-file $"--include-path=($tree)" "--experimental-options=[cell-path-types]" --ide-check 50 /dev/stdin
-      | lines | each { from json } | where type == diagnostic and severity == Error
+      | collect | lines | each { from json } | where type == diagnostic and severity == Error
       | get message | uniq | each {|m| $"  ($m)" })
     if ($errors | is-empty) { null } else { $"($p.0): generated build script\n($errors | str join "\n")" }
   } | compact)

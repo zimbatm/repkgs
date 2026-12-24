@@ -1,0 +1,27 @@
+id: external-exit-lost
+language: nu
+severity: error
+# nushell/nushell#16760: a consumer that streams hides the exit code of the external command in
+# front of it, the script goes on with short or empty data. `collect` reads to the end first.
+# The first list is the consumers tested to stop. An external consumer stops as a statement, not
+# as a value: in `let`, in parentheses, or as the result of a def (the last is fixed in nu 0.119).
+message: "the exit code of the external command is lost here, write `^cmd | collect | …`"
+rule:
+  kind: pipe_element
+  follows:
+    kind: pipe_element
+    regex: '^\^'
+    stopBy: {any: [{kind: pipe_element}, {kind: ERROR}]}
+  any:
+    - not:
+        regex: '^(\^|(collect|complete|decode|from json|from nuon|into int|parse|save|split row|str contains|str trim)\b)'
+    - regex: '^\^'
+      inside:
+        any: [{kind: stmt_let}, {kind: expr_parenthesized}, {kind: assignment}]
+        stopBy: {any: [{kind: block}, {kind: val_closure}]}
+    - regex: '^\^'
+      inside:
+        kind: pipeline
+        inside: {kind: block, inside: {kind: decl_def}}
+        not:
+          precedes: {any: [{kind: pipeline}, {kind: stmt_let}, {kind: decl_def}], stopBy: end}

@@ -32,7 +32,7 @@ export def --env configure [vendor: any, home: string]: nothing -> nothing {
   let c = (ctx)
   load-env {CARGO_HOME: $home, CARGO_TARGET_DIR: $"($c.build)/target", RUSTC: (tool rustc)}
   mkdir $env.CARGO_HOME
-  let host = (^rustc -vV | lines | parse "host: {t}" | get t.0)
+  let host = (^rustc -vV | collect | lines | parse "host: {t}" | get t.0)
   let target = $c.platform.rustTriple
   $env.CARGO_BUILD_TARGET = $target
   # -sys crates: link our libraries (builder/sys-libs.nu). pkg-config, their usual probe,
