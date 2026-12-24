@@ -27,7 +27,7 @@ def patched-source []: nothing -> path {
   for p in ($env.patches | split row " ") { x patch -p1 -i $p }
   # GCC-only asm constraints (an int as "=f", a 128-bit float as "+frm"/"+dwa"): generic versions
   if $env.cpu == "loongarch64" {
-    rm ...(^grep -rl '"=f" (\(x_cond\|fn_cond\|cls\))' sysdeps/loongarch | lines)
+    rm ...(^grep -rl '"=f" (\(x_cond\|fn_cond\|cls\))' sysdeps/loongarch | collect | lines)
   }
   rm -f sysdeps/loongarch/fpu/math-barriers.h sysdeps/powerpc/fpu/math-barriers.h
   $src

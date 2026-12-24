@@ -15,7 +15,7 @@ def on-copy [out: path, body: closure]: nothing -> any {
 export def benches [tmp: path, seed: path]: nothing -> table<name: string, note: string, run: closure> {
   let out = (fixtures output $"($tmp)/store/('' | fill -w 32 -c p)-pkg" $seed)
   let deps = (fixtures dep-store $"($tmp)/depstore" | each {|r| {root: $r} })
-  let n = (^find $out -type f | lines | length)
+  let n = (^find $out -type f | collect | lines | length)
   [
     {name: "finish/copy-only", note: "the per-round cp the other finish benches include", run: {|| on-copy $out {|o| null } }}
     {name: "finish/prune", note: $"($n) files: .la, docs, pch, man .gz", run: {|| on-copy $out {|o| prune $o (inventory $o) } }}

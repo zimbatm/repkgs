@@ -8,7 +8,7 @@ use cargo.nu [vendor-layout]
 def main []: nothing -> nothing {
   let s = (open $env.stage_attrs)
   let from_sdist = ($s.sdists | each {|d|
-    let locks = (^bsdtar -tf $d.out | lines | where { ($in | path split | length) == 2 and ($in | path basename) == "Cargo.lock" })
+    let locks = (^bsdtar -tf $d.out | collect | lines | where { ($in | path split | length) == 2 and ($in | path basename) == "Cargo.lock" })
     if ($locks | is-empty) { null } else { {name: $d.name, lock: (^bsdtar -xOf $d.out ($locks | first))} }
   } | compact)
   let from_tree = ($s.trees | each {|t| let f = $"($t.dir)/Cargo.lock"; if ($f | path exists) { {name: $t.name, lock: (open --raw $f)} } } | compact)

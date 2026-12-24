@@ -7,7 +7,7 @@ const MARKER_ENV = {python_full_version: "3.13.1", python_version: "3.13", sys_p
   os_name: posix, implementation_name: cpython, implementation_cap: CPython, platform_release: "", extra: ""}
 
 def produce [script: string, vars: record]: nothing -> nothing {
-  with-env $vars { ^$nu.current-exe --no-config-file $"($BUILDER)/($script)" o+e>| ignore }
+  with-env $vars { ^$nu.current-exe --no-config-file $"($BUILDER)/($script)" o+e>| collect | ignore }
 }
 
 export def benches [tmp: path]: nothing -> table<name: string, note: string, run: closure> {

@@ -55,7 +55,7 @@ def generic-man-prefix [prefix: string, pages: list<string>]: nothing -> nothing
 # foo-config style sh scripts: prefix from $0
 def relativize-scripts [prefix: string]: nothing -> nothing {
   # listed afresh: launchers renamed bin/x to bin/.x
-  let scripts = (if ($"($prefix)/bin" | path exists) { ^find $"($prefix)/bin" -maxdepth 1 -type f | lines } else { [] })
+  let scripts = (if ($"($prefix)/bin" | path exists) { ^find $"($prefix)/bin" -maxdepth 1 -type f | collect | lines } else { [] })
   if ($scripts | is-empty) { return }
   const FROM_0 = 'prefix=$(cd "$(dirname "$0")/.." && pwd -P)'
   for f in (^grep -lF $prefix ...$scripts | complete | get stdout | lines) {
@@ -80,7 +80,7 @@ export def to-store [prefix: string, dest: string, inv: table]: nothing -> nothi
   let hits = (^grep -rlF $prefix $prefix | complete | get stdout | lines)
   if ($hits | is-not-empty) {
     let detail = ($hits | first 10 | each {|f|
-      let found = (^strings -n ($prefix | str length) $f | lines | where { $in | str contains $prefix } | uniq | first 3
+      let found = (^strings -n ($prefix | str length) $f | collect | lines | where { $in | str contains $prefix } | uniq | first 3
         | each { str replace -a $prefix '$out' | str substring 0..120 })
       $"  ($f | path relative-to $prefix): ($found | str join ', ')"
     })
@@ -141,7 +141,7 @@ def bins [c: record]: nothing -> list<string> {
 export def inventory [out: path]: nothing -> table {
   let n = (($out | str length) + 1)
   [f l d] | each {|t|
-    ^find $out -mindepth 1 -type $t -printf '%s\t%p\t%l\n' | from tsv --noheaders --no-infer
+    ^find $out -mindepth 1 -type $t -printf '%s\t%p\t%l\n' | collect | from tsv --noheaders --no-infer
     | rename size path target | insert type $t
   } | flatten | update size { into int } | insert rel { $in.path | str substring $n.. }
 }
@@ -172,7 +172,7 @@ export def layout-check [out: path]: nothing -> nothing {
 # absolute links become relative to their place in the store, none may dangle
 def relativize-links [prefix: string, dest: string]: nothing -> nothing {
   # listed afresh: launchers added links
-  for l in (^find $prefix -type l -printf '%P\t%l\n' | from tsv --noheaders --no-infer | rename rel target) {
+  for l in (^find $prefix -type l -printf '%P\t%l\n' | collect | from tsv --noheaders --no-infer | rename rel target) {
     # where it points once the tree is at dest
     let target = (if ($l.target | str starts-with $"($prefix)/") { $"($dest)/($l.target | path relative-to $prefix)" } else { $"($dest)/($l.rel)" | path dirname | path join $l.target | path expand -n })
     if not ($target | str starts-with $"($env.NIX_STORE)/") { error make {msg: $"symlink ($l.rel) -> ($l.target) leaves the store"} }

@@ -41,5 +41,5 @@ def main [platform: string, --remote (-r): string, ...attrs: string] {
   let id = (^gh run list -R $REPO -w target-test.yaml -L 1 --json databaseId | from json | get 0.databaseId)
   print $"https://github.com/($REPO)/actions/runs/($id)"
   ^gh run watch $id -R $REPO --exit-status
-  ^gh run view $id -R $REPO --log | lines | where { $in =~ '\brun\b' } | each { str replace -r '^\S+\s+\S+\s+\S+\s' '' } | print
+  ^gh run view $id -R $REPO --log | collect | lines | where { $in =~ '\brun\b' } | each { str replace -r '^\S+\s+\S+\s+\S+\s' '' } | print
 }
