@@ -38,7 +38,11 @@ package {
     ZIG_STATIC_ZLIB = when platform.cross true;
     ZIG_STATIC_ZSTD = when platform.cross true;
   };
-  patches = [ ./upstream-cmake-zig-executable.patch ];
+  patches = [
+    ./upstream-cmake-zig-executable.patch
+    # measurement: upstream compiles zig2 with -O0, and that zig2 then compiles stage3
+    ./zig2-o2.patch
+  ];
   dependencies = [
     pkgs.llvm21
     pkgs.clang21
