@@ -3,6 +3,7 @@
 
 use pipeline.nu
 use locks.nu
+use describe.nu
 use purl.nu *
 
 # `--all` also yields packages with nothing to poll (in-tree source, frozen upstream)
@@ -77,6 +78,20 @@ def "main apply" [
     if $commit { commit-update $e }
     $e | select name from to
   }
+}
+
+# pull request title and text for the updates in the working tree since `base` (README.md
+# "Pull requests"): the title on the first line, then the text. Risk stays for the author
+def "main describe" [
+  ...names: string # packages, default all that differ from base
+  --base: string = "origin/main" # revision to compare with
+  --group: string = "batch" # name of the batch, for more than one package
+  --no-rebuilds # do not count the changed derivations (two evaluations of nix/checks.nix)
+]: nothing -> string {
+  let pkgs = (describe changed (selected $names) $base)
+  if ($pkgs | is-empty) { error make {msg: $"no [pin] version differs from ($base)"} }
+  let r = (describe render $pkgs (if not $no_rebuilds { describe rebuilds $base }) $group)
+  $"($r.title)\n\n($r.body)\n"
 }
 
 # build packages at their current pin (after a manual edit, or to re-check)
